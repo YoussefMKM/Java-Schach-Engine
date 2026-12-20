@@ -1,0 +1,4 @@
+"Benchmark","Mode","Threads","Samples","Score","Score Error (99.9%)","Unit","Param: perftTiefe","Param: stellung","Param: suchTiefe"
+"vns.chess.Benchmarks.perftDynamisch","ss",1,5,7036.377987,56.638815,"ms/op",6,start,8
+"vns.chess.Benchmarks.perftSequentiell","ss",1,5,6852.666109,111.916057,"ms/op",6,start,8
+"vns.chess.Benchmarks.perftStatisch","ss",1,5,6741.944329,32.988291,"ms/op",6,start,8

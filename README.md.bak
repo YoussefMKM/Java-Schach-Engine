@@ -1,0 +1,49 @@
+# Praktische Übung 1: Schach-Engine
+
+Eine sequentielle Schach-Engine im Paket `vns.chess`, als Maven-Projekt (Java 21 oder neuer).
+
+```sh
+mvn -q package                           # bauen, mit Tests
+java -jar target/a1.jar perft start 5    # 4 865 609 Zugfolgen
+java -jar target/a1.jar divide start 5   # dasselbe, einzeln für jeden Zug der Ausgangsstellung
+java -jar target/a1.jar search start 7   # bester Zug mit Alpha-Beta-Suche
+```
+
+## Messen mit JMH
+
+Gemessen wird mit dem Java Microbenchmark Harness (JMH). `Benchmarks.java` enthält Beispiele für
+die vorgegebenen sequentiellen Versionen; ergänzen Sie dort eine Methode für jede Ihrer Varianten.
+Die Regeln stehen im Kommentar der Klasse.
+
+```sh
+java -jar target/a1.jar jmh -l                          # alle Benchmarks auflisten
+java -jar target/a1.jar jmh                             # alle messen (Perft Tiefe 6, Suche Tiefe 8)
+java -jar target/a1.jar jmh perft -p perftTiefe=5       # nur Namen mit "perft", Tiefe 5
+java -jar target/a1.jar jmh -p perftTiefe=4 -wi 0 -i 1  # schnell ausprobieren (ohne Aufwärmen, ein Aufruf)
+java -jar target/a1.jar jmh -prof gc                    # zusätzlich: angelegte Bytes pro Aufruf, Zahl der GCs
+```
+
+Im Container legt `--cpuset-cpus` fest, wie viele CPUs die JVM sieht. JMH schreibt seine
+Ergebnisdatei in den Container; mit einem Verzeichnis vom Rechner (`-v`) bleibt sie erhalten:
+
+```sh
+mkdir -p ergebnisse
+for cpus in 0 0,2 0,2,4,6 0,2,4,6,8,10,12,14; do   # CPU-Nummern passend zu Ihrem Rechner (Aufgabe 1c)
+    docker run --rm --cpuset-cpus=$cpus -v "$PWD/ergebnisse:/out" vns-a1 \
+        jmh -rf csv -rff /out/cpus-$cpus.csv
+done
+```
+
+Planen Sie für alle Varianten und Kernzahlen etwa eine Stunde Messzeit ein und lassen Sie den
+Rechner währenddessen in Ruhe.
+
+| Klasse | Inhalt |
+|---|---|
+| `Board` | Stellung, `makeMove`, `undoMove`, `copy`, Ein- und Ausgabe als FEN |
+| `Move`, `Piece` | Züge und Figuren als `int` |
+| `MoveGenerator` | legale Züge, angegriffene Felder |
+| `Perft` | zählt alle Zugfolgen einer Länge |
+| `Search`, `Evaluation` | Alpha-Beta-Suche bis zu einer festen Tiefe, Bewertung einer Stellung |
+| `Positions` | Stellungen und bekannte Perft-Werte aus `src/main/resources/positions.txt` |
+| `Benchmarks` | Messungen mit JMH |
+| `Main` | Kommandozeile: `perft`, `divide`, `search`, `jmh` |

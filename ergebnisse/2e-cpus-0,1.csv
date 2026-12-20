@@ -1,0 +1,20 @@
+"Benchmark","Mode","Threads","Samples","Score","Score Error (99.9%)","Unit","Param: perftTiefe","Param: stellung","Param: suchTiefe"
+"vns.chess.Benchmarks.perftDynamisch","ss",1,5,4373.761604,46.064395,"ms/op",6,start,8
+"vns.chess.Benchmarks.perftDynamisch:gc.alloc.rate","ss",1,5,0.307026,0.003124,"MB/sec",6,start,8
+"vns.chess.Benchmarks.perftDynamisch:gc.alloc.rate.norm","ss",1,5,1408268.800000,247.976686,"B/op",6,start,8
+"vns.chess.Benchmarks.perftDynamisch:gc.count","ss",1,5,1.000000,NaN,"counts",6,start,8
+"vns.chess.Benchmarks.perftDynamisch:gc.time","ss",1,5,4.000000,NaN,"ms",6,start,8
+"vns.chess.Benchmarks.perftMemCopyBoard","ss",1,5,10438.252484,306.288750,"ms/op",6,start,8
+"vns.chess.Benchmarks.perftMemCopyBoard:gc.alloc.rate","ss",1,5,6895.540175,203.054727,"MB/sec",6,start,8
+"vns.chess.Benchmarks.perftMemCopyBoard:gc.alloc.rate.norm","ss",1,5,75473978011.200000,67.490705,"B/op",6,start,8
+"vns.chess.Benchmarks.perftMemCopyBoard:gc.count","ss",1,5,527.000000,NaN,"counts",6,start,8
+"vns.chess.Benchmarks.perftMemCopyBoard:gc.time","ss",1,5,351.000000,NaN,"ms",6,start,8
+"vns.chess.Benchmarks.perftMemCopyMoves","ss",1,5,4803.776297,844.996724,"ms/op",6,start,8
+"vns.chess.Benchmarks.perftMemCopyMoves:gc.alloc.rate","ss",1,5,1048.867327,185.163857,"MB/sec",6,start,8
+"vns.chess.Benchmarks.perftMemCopyMoves:gc.alloc.rate.norm","ss",1,5,5275171961.600000,82.658895,"B/op",6,start,8
+"vns.chess.Benchmarks.perftMemCopyMoves:gc.count","ss",1,5,88.000000,NaN,"counts",6,start,8
+"vns.chess.Benchmarks.perftMemCopyMoves:gc.time","ss",1,5,52.000000,NaN,"ms",6,start,8
+"vns.chess.Benchmarks.perftSequentiell","ss",1,5,8267.047200,131.380935,"ms/op",6,start,8
+"vns.chess.Benchmarks.perftSequentiell:gc.alloc.rate","ss",1,5,0.005831,0.000094,"MB/sec",6,start,8
+"vns.chess.Benchmarks.perftSequentiell:gc.alloc.rate.norm","ss",1,5,50552.000000,0.000000,"B/op",6,start,8
+"vns.chess.Benchmarks.perftSequentiell:gc.count","ss",1,5,0.000000,NaN,"counts",6,start,8

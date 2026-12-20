@@ -1,0 +1,4 @@
+"Benchmark","Mode","Threads","Samples","Score","Score Error (99.9%)","Unit","Param: perftTiefe","Param: stellung","Param: suchTiefe"
+"vns.chess.Benchmarks.sucheParallelErsterZug","ss",1,5,10295.226492,233.658934,"ms/op",6,start,8
+"vns.chess.Benchmarks.sucheParallelOhneGrenze","ss",1,5,10356.853329,268.904310,"ms/op",6,start,8
+"vns.chess.Benchmarks.sucheSequentiell","ss",1,5,25157.467064,435.088773,"ms/op",6,start,8

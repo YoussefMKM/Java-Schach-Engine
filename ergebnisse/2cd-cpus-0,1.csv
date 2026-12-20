@@ -1,0 +1,5 @@
+"Benchmark","Mode","Threads","Samples","Score","Score Error (99.9%)","Unit","Param: perftTiefe","Param: stellung","Param: suchTiefe"
+"vns.chess.Benchmarks.perftKaiSynchronisiert","ss",1,5,11312.381687,738.719688,"ms/op",6,start,8
+"vns.chess.Benchmarks.perftKaiUnsynchronisiert","ss",1,5,4767.652326,170.270438,"ms/op",6,start,8
+"vns.chess.Benchmarks.perftPaulaAbstand16","ss",1,5,4397.767507,98.733402,"ms/op",6,start,8
+"vns.chess.Benchmarks.perftPaulaNormal","ss",1,5,4974.368689,106.812189,"ms/op",6,start,8
